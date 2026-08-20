@@ -4,7 +4,6 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 enum Role {
@@ -175,6 +174,9 @@ model CoverageArea {
   id          String  @id @default(cuid())
   city        String
   district    String
+  latitude    Float?
+  longitude   Float?
+  radius      Int?    // In meters
   isAvailable Boolean @default(true)
 
   users       User[]

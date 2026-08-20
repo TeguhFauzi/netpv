@@ -13,7 +13,6 @@ const prismaClientSingleton = () => {
     throw new Error('DATABASE_URL is not set. Please check your .env.local file.');
   }
   
-  // In Prisma 6, PrismaNeon takes the config object directly, NOT an initialized Pool.
   const adapter = new PrismaNeon({ connectionString });
   return new PrismaClient({ adapter });
 };
