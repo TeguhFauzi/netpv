@@ -1,0 +1,40 @@
+{
+  "name": "isp-portal",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 8080",
+    "build": "next build",
+    "start": "next start -p 8080",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "canary",
+    "react": "canary",
+    "react-dom": "canary",
+    "@ducanh2912/next-pwa": "latest",
+    "@neondatabase/serverless": "latest",
+    "@prisma/adapter-neon": "latest",
+    "@prisma/client": "latest",
+    "bcryptjs": "latest",
+    "clsx": "latest",
+    "dotenv": "latest",
+    "lucide-react": "latest",
+    "next-auth": "latest",
+    "tailwind-merge": "latest",
+    "ws": "latest"
+  },
+  "devDependencies": {
+    "typescript": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "tailwindcss": "latest",
+    "@tailwindcss/postcss": "latest",
+    "postcss": "latest",
+    "autoprefixer": "latest",
+    "@types/bcryptjs": "latest",
+    "@types/ws": "latest",
+    "prisma": "latest"
+  }
+}

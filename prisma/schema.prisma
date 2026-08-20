@@ -1,0 +1,192 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum InvoiceStatus {
+  UNPAID
+  PAID
+  OVERDUE
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+model User {
+  id             String        @id @default(cuid())
+  name           String?
+  email          String?       @unique
+  emailVerified  DateTime?
+  image          String?
+  phone          String?       @unique
+  passwordHash   String?
+  role           Role          @default(CUSTOMER)
+  address        String?
+  coverageAreaId String?
+  status         UserStatus    @default(ACTIVE)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  coverageArea    CoverageArea?  @relation(fields: [coverageAreaId], references: [id])
+  subscriptions   Subscription[]
+  tickets         Ticket[]       @relation("UserTickets")
+  assignedTickets Ticket[]       @relation("AssignedTickets")
+  notifications   Notification[]
+  accounts        Account[]
+  sessions        Session[]
+}
+
+// NextAuth Required Models
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ISP Domain Models
+model Package {
+  id          String         @id @default(cuid())
+  name        String
+  speedMbps   Int
+  price       Float
+  description String?
+  isActive    Boolean        @default(true)
+  
+  subscriptions Subscription[]
+}
+
+model Subscription {
+  id         String             @id @default(cuid())
+  userId     String
+  packageId  String
+  status     SubscriptionStatus @default(ACTIVE)
+  startDate  DateTime           @default(now())
+  endDate    DateTime?
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
+
+  user       User      @relation(fields: [userId], references: [id])
+  package    Package   @relation(fields: [packageId], references: [id])
+  invoices   Invoice[]
+}
+
+model Invoice {
+  id             String        @id @default(cuid())
+  subscriptionId String
+  period         String        // e.g. "2026-08"
+  amount         Float
+  dueDate        DateTime
+  status         InvoiceStatus @default(UNPAID)
+  paidAt         DateTime?
+  createdAt      DateTime      @default(now())
+
+  subscription   Subscription  @relation(fields: [subscriptionId], references: [id])
+  payments       Payment[]
+}
+
+model Payment {
+  id          String        @id @default(cuid())
+  invoiceId   String
+  method      String?
+  amount      Float
+  status      PaymentStatus @default(PENDING)
+  gatewayRef  String?
+  paidAt      DateTime?
+  createdAt   DateTime      @default(now())
+
+  invoice     Invoice       @relation(fields: [invoiceId], references: [id])
+}
+
+model Ticket {
+  id          String       @id @default(cuid())
+  userId      String
+  category    String       // e.g. "NETWORK_ISSUE", "BILLING"
+  description String       @db.Text
+  status      TicketStatus @default(OPEN)
+  assignedTo  String?
+  createdAt   DateTime     @default(now())
+  resolvedAt  DateTime?
+
+  user        User  @relation("UserTickets", fields: [userId], references: [id])
+  assignee    User? @relation("AssignedTickets", fields: [assignedTo], references: [id])
+}
+
+model CoverageArea {
+  id          String  @id @default(cuid())
+  city        String
+  district    String
+  isAvailable Boolean @default(true)
+
+  users       User[]
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  body      String   @db.Text
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id])
+}
