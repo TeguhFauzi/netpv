@@ -12,8 +12,7 @@ import {
   Ticket, 
   LogOut,
   MapPin,
-  Menu,
-  X
+  Menu
 } from 'lucide-react';
 
 import LanguageToggle from '../components/LanguageToggle';
@@ -44,9 +43,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: 'var(--bg-main)', position: 'relative' }}>
       
       {/* Mobile Sidebar Overlay */}
-      <div 
+      <button
+        type="button"
         className={`sidebar-overlay ${isMobileMenuOpen ? 'open' : ''}`}
         onClick={() => setIsMobileMenuOpen(false)}
+        aria-label="Close menu"
       />
 
       {/* Sidebar */}
@@ -54,12 +55,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         className={`sidebar-container ${isMobileMenuOpen ? 'open' : ''}`}
         style={{ width: '16rem', backgroundColor: 'var(--bg-card)', borderRight: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column' }}
       >
-        <div style={{ padding: '1.5rem', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ padding: '1.5rem', borderBottom: '1px solid var(--border-color)' }}>
           <h1 style={{ margin: 0, fontSize: '1.25rem', color: 'var(--primary)', fontWeight: 800 }}>{t.title}</h1>
-          {/* Close button inside sidebar on mobile */}
-          <button className="hamburger-btn md:hidden" onClick={() => setIsMobileMenuOpen(false)}>
-            <X size={20} />
-          </button>
         </div>
         
         <nav style={{ flex: 1, padding: '1.5rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', overflowY: 'auto' }}>

@@ -1,7 +1,8 @@
 import prisma from '@/lib/prisma';
+import { Package, User } from '@prisma/client';
 import Link from 'next/link';
 import { Plus, Edit, Trash2 } from 'lucide-react';
-import { togglePackageStatus } from './actions';
+import { togglePackageStatus, deletePackage } from './actions';
 
 export default async function PackagesPage() {
   const packages = await prisma.package.findMany({

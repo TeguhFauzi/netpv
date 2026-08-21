@@ -17,7 +17,11 @@ interface CoverageArea {
   isAvailable: boolean;
 }
 
-export default function GlobalMap({ areas }: { areas: CoverageArea[] }) {
+type Props = {
+  readonly areas: CoverageArea[];
+};
+
+export default function GlobalMap({ areas }: Props) {
   // Center of Indonesia
   const defaultCenter: [number, number] = [-2.5489, 118.0149];
   
@@ -34,7 +38,7 @@ export default function GlobalMap({ areas }: { areas: CoverageArea[] }) {
         attributionControl={false}
       >
         <TileLayer
-          url="http://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}"
+          url="https://mt0.google.com/vt/lyrs=y&hl=en&x={x}&y={y}&z={z}"
           attribution="&copy; Google Maps"
         />
         <TileLayer
@@ -42,7 +46,7 @@ export default function GlobalMap({ areas }: { areas: CoverageArea[] }) {
         />
         {validAreas.length > 1 && (
           <Polyline 
-            positions={validAreas.map(a => [a.latitude!, a.longitude!])} 
+            positions={validAreas.map(a => [a.latitude!, a.longitude!] as [number, number])} 
             pathOptions={{ color: 'blue', weight: 3, dashArray: '5, 10' }} 
           />
         )}

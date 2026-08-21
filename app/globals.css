@@ -215,11 +215,15 @@ label {
   background-color: var(--bg-main);
 }
 
-@media (max-width: 768px) {
+
+@media (min-width: 769px) {
   .md\:hidden {
     display: none !important;
   }
-  
+
+}
+
+@media (max-width: 768px) {
   .hamburger-btn {
     display: flex;
     align-items: center;

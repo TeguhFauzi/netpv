@@ -1,4 +1,5 @@
 import prisma from '@/lib/prisma';
+import { Invoice } from '@prisma/client';
 import Link from 'next/link';
 import { Eye } from 'lucide-react';
 
