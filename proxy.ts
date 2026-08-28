@@ -42,7 +42,7 @@ export default withAuth(
         return true; // Halaman publik (landing, login, register) tetap terbuka
       },
     },
-    secret: process.env.NEXTAUTH_SECRET || "netprovider_super_secret_key_2026",
+    secret: process.env.NEXTAUTH_SECRET,
   }
 );
 
