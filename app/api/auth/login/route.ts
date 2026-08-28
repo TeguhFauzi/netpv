@@ -35,8 +35,9 @@ export async function POST(request: Request) {
         role: user.role,
       },
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error('Login Error:', error);
+    void error;
     return NextResponse.json({ error: 'Terjadi kesalahan pada server' }, { status: 500 });
   }
 }

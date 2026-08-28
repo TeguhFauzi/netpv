@@ -1,7 +1,5 @@
 import prisma from '@/lib/prisma';
-import { Invoice } from '@prisma/client';
-import Link from 'next/link';
-import { Eye } from 'lucide-react';
+
 
 export default async function InvoicesPage() {
   const invoices = await prisma.invoice.findMany({

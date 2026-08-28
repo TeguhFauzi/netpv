@@ -1,48 +1,49 @@
-import LoginForm from './LoginForm';
-import { Wifi } from 'lucide-react';
+﻿import LoginForm from './LoginForm';
+import { Heart } from 'lucide-react';
 import Link from 'next/link';
 import { getDictionary } from '@/lib/i18n';
 import LanguageToggle from '../components/LanguageToggle';
-import ParticleNetwork from '../components/ParticleNetwork';
 
 export default async function LoginPage() {
   const dict = await getDictionary();
   const t = dict.auth.login;
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '3rem 1rem', position: 'relative', overflow: 'hidden' }}>
-      <ParticleNetwork />
-      <div style={{ position: 'absolute', top: '1.5rem', right: '1.5rem', zIndex: 10 }}>
-        <LanguageToggle />
-      </div>
-      <div style={{ margin: '0 auto', width: '100%', maxWidth: '28rem', position: 'relative', zIndex: 10 }}>
-        <Link href="/" className="flex justify-center items-center gap-2">
-          <Wifi size={40} color="var(--primary)" />
-          <span style={{ fontSize: '1.875rem', fontWeight: 800, color: 'var(--primary-hover)', letterSpacing: '-0.03em' }}>NetProvider</span>
-        </Link>
-        <h2 className="text-center mt-4">
-          {t.title}
-        </h2>
-        <p className="text-center text-muted text-sm mt-4">
-          {t.no_account}{' '}
-          <Link href="/register" style={{ fontWeight: 500 }}>
-            {t.register_link}
-          </Link>
-        </p>
-      </div>
+    <div className="min-h-screen bg-slate-50">
+      <div className="mx-auto flex min-h-screen max-w-7xl flex-col px-4 py-6 sm:px-6 lg:px-8">
+        <div className="flex justify-end">
+          <LanguageToggle />
+        </div>
 
-      <div style={{ margin: '2rem auto 0', width: '100%', maxWidth: '28rem', position: 'relative', zIndex: 10 }}>
-        <div className="card" style={{
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-          backgroundColor: 'rgba(255, 255, 255, 0.75)',
-          border: '1px solid rgba(229, 231, 235, 0.6)',
-          boxShadow: '0 8px 32px rgba(79, 70, 229, 0.08), 0 0 0 1px rgba(255,255,255,0.5) inset',
-        }}>
-          <LoginForm />
+        <div className="flex flex-1 items-center justify-center py-8 sm:py-12">
+          <div className="w-full max-w-md">
+            <div className="mb-8 text-center">
+              <Link href="/" className="inline-flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-600/10 text-indigo-600">
+                  <Heart className="h-4 w-4" fill="currentColor" />
+                </span>
+                <span className="text-xl font-semibold tracking-tight text-slate-950">DualSync</span>
+              </Link>
+              <h1 className="mt-6 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+                {t.title}
+              </h1>
+              <p className="mt-3 text-sm text-slate-600 sm:text-base">
+                Masuk untuk melanjutkan sinkronisasi bersama pasangan.
+              </p>
+              <p className="mt-2 text-sm text-slate-500">
+                {t.no_account}{' '}
+                <Link href="/register" className="font-medium text-slate-900 underline decoration-slate-300 underline-offset-4 hover:decoration-slate-900">
+                  {t.register_link}
+                </Link>
+              </p>
+            </div>
+
+            <div className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+              <LoginForm />
+            </div>
+          </div>
         </div>
       </div>
     </div>
   );
 }
-

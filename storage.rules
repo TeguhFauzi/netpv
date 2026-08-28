@@ -1,0 +1,37 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Chat media: couples/{coupleId}/chat/{fileName}
+    match /couples/{coupleId}/chat/{fileName} {
+
+      // Only signed-in clients (anonymous auth counts) can view media.
+      allow read: if request.auth != null;
+
+      // Upload limits are enforced server-side here, not just in the UI.
+      //   images -> max 5 MB
+      //   videos -> max 20 MB
+      allow create: if request.auth != null
+                    && (
+                      (
+                        request.resource.contentType.matches('image/(jpeg|png|webp|gif)')
+                        && request.resource.size <= 5 * 1024 * 1024
+                      )
+                      ||
+                      (
+                        request.resource.contentType.matches('video/(mp4|webm|quicktime)')
+                        && request.resource.size <= 20 * 1024 * 1024
+                      )
+                    );
+
+      // Media is immutable once uploaded.
+      allow update, delete: if false;
+    }
+
+    // Everything else is denied by default.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

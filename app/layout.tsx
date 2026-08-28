@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "./Providers";
@@ -17,13 +17,26 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "NetProvider — Internet Cepat & Stabil untuk Keluarga",
-    template: "%s | NetProvider",
+    default: "DualSync",
+    template: "%s | DualSync",
   },
-  description:
-    "Nikmati layanan internet unlimited tanpa FUP dengan kecepatan hingga 100 Mbps. Streaming, gaming, dan WFH tanpa hambatan bersama NetProvider.",
-  keywords: ["internet", "ISP", "wifi", "provider", "internet rumah", "unlimited"],
-  authors: [{ name: "NetProvider" }],
+  description: "Posisi peta dan live chat bersama pasangan.",
+  keywords: ["pasangan", "chat", "lokasi", "peta"],
+  authors: [{ name: "DualSync" }],
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "DualSync",
+  },
+  icons: {
+    icon: "/icon-192.png",
+    apple: "/apple-touch-icon.png",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#4f46e5",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -32,10 +45,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang={locale}
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable}`}
-      style={{ height: '100%' }}
     >
-      <body style={{ minHeight: '100%', display: 'flex', flexDirection: 'column' }}>
+      <body>
         <Providers>
           <TranslationProvider dictionary={dictionary}>
             {children}

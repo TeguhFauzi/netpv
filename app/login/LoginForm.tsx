@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
@@ -35,72 +35,73 @@ export default function LoginForm() {
         setError(res.error === 'CredentialsSignin' ? t.error_credentials : res.error);
         setIsLoading(false);
       } else {
-        // Successful login, wait for router push
         router.push('/');
         router.refresh();
       }
-    } catch (err: any) {
+    } catch {
       setError(t.error_generic);
       setIsLoading(false);
     }
   };
 
+  const inputClass = 'w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/10';
+
   return (
-    <form className="flex-col gap-4 mt-4" style={{ display: 'flex' }} onSubmit={handleSubmit}>
+    <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
       {justRegistered && (
-        <div style={{ backgroundColor: '#ecfdf5', borderLeft: '4px solid #10b981', padding: '1rem', borderRadius: 'var(--radius-md)' }}>
-          <p style={{ color: '#047857', fontSize: '0.875rem', fontWeight: 500 }}>
-            {t.register_success}
-          </p>
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3">
+          <p className="m-0 text-sm font-medium text-emerald-700">{t.register_success}</p>
         </div>
       )}
 
       {error && (
-        <div style={{ backgroundColor: '#fef2f2', borderLeft: '4px solid #ef4444', padding: '1rem', borderRadius: 'var(--radius-md)' }}>
-          <p style={{ color: '#b91c1c', fontSize: '0.875rem', fontWeight: 500 }}>{error}</p>
+        <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3">
+          <p className="m-0 text-sm font-medium text-red-700">{error}</p>
         </div>
       )}
 
-      <div style={{ marginBottom: '1rem' }}>
-        <label htmlFor="email">{t.email_label}</label>
-        <div>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-            placeholder={t.email_placeholder}
-          />
-        </div>
-      </div>
-
-      <div style={{ marginBottom: '1rem' }}>
-        <div className="flex justify-between items-center" style={{ marginBottom: '0.375rem' }}>
-          <label htmlFor="password" style={{ marginBottom: 0 }}>{t.password_label}</label>
-          <a href="#" style={{ fontSize: '0.875rem', fontWeight: 500 }}>{t.forgot_password}</a>
-        </div>
-        <div>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            required
-            placeholder={t.password_placeholder}
-          />
-        </div>
+      <div>
+        <label htmlFor="email" className="mb-2 block text-sm font-medium text-slate-700">
+          {t.email_label}
+        </label>
+        <input
+          id="email"
+          name="email"
+          type="text"
+          autoComplete="username"
+          required
+          placeholder="nama@mail.com"
+          className={inputClass}
+        />
       </div>
 
       <div>
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="btn btn-primary w-full"
-        >
-          {isLoading ? t.loading : t.submit}
-        </button>
+        <div className="mb-2 flex items-center justify-between gap-3">
+          <label htmlFor="password" className="text-sm font-medium text-slate-700">
+            {t.password_label}
+          </label>
+          <a href="#" className="text-sm font-medium text-slate-500 transition-colors hover:text-slate-900">
+            {t.forgot_password}
+          </a>
+        </div>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autoComplete="current-password"
+          required
+          placeholder={t.password_placeholder}
+          className={inputClass}
+        />
       </div>
+
+      <button
+        type="submit"
+        disabled={isLoading}
+        className="mt-2 inline-flex h-11 w-full items-center justify-center rounded-xl bg-slate-900 px-4 text-sm font-medium text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-70"
+      >
+        {isLoading ? t.loading : t.submit}
+      </button>
     </form>
   );
 }

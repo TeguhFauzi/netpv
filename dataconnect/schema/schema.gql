@@ -1,0 +1,37 @@
+type User @table {
+  displayName: String!
+  email: String!
+  bio: String
+  location: String
+  profilePictureUrl: String
+}
+
+type Skill @table {
+  name: String!
+  category: String!
+  description: String
+  owner: User!
+}
+
+type Session @table {
+  status: String!
+  scheduledDate: Timestamp!
+  feedback: String
+  rating: Int
+  initiator: User!
+  provider: User!
+}
+
+type Request @table {
+  message: String!
+  timestamp: Timestamp!
+  sender: User!
+  skill: Skill!
+}
+
+type Review @table {
+  rating: Int!
+  comment: String!
+  session: Session!
+  author: User!
+}

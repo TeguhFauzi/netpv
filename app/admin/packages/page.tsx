@@ -1,5 +1,5 @@
 import prisma from '@/lib/prisma';
-import { Package, User } from '@prisma/client';
+
 import Link from 'next/link';
 import { Plus, Edit, Trash2 } from 'lucide-react';
 import { togglePackageStatus, deletePackage } from './actions';
@@ -20,8 +20,8 @@ export default async function PackagesPage() {
       </div>
 
       <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
-        <div className="overflow-x-auto">
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: '800px' }}>
+        <div className="table-responsive">
+          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: '600px' }}>
             <thead style={{ backgroundColor: 'var(--bg-main)', borderBottom: '1px solid var(--border-color)' }}>
               <tr>
                 <th style={{ padding: '1rem', fontWeight: 600, fontSize: '0.875rem' }}>Package Name</th>
@@ -42,8 +42,8 @@ export default async function PackagesPage() {
                 packages.map((pkg) => (
                   <tr key={pkg.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
                     <td style={{ padding: '1rem' }}>
-                      <div style={{ fontWeight: 600 }}>{pkg.name}</div>
-                      <div style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>{pkg.description}</div>
+                      <div style={{ fontWeight: 600, minWidth: '120px' }}>{pkg.name}</div>
+                      <div style={{ fontSize: '0.875rem', color: 'var(--text-muted)', maxWidth: '150px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{pkg.description}</div>
                     </td>
                     <td style={{ padding: '1rem', fontWeight: 500 }}>{pkg.speedMbps} Mbps</td>
                     <td style={{ padding: '1rem', fontWeight: 500 }}>

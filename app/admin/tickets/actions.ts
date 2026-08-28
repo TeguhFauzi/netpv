@@ -5,7 +5,7 @@ import { revalidatePath } from 'next/cache';
 import { TicketStatus } from '@prisma/client';
 
 export async function updateTicketStatus(id: string, newStatus: TicketStatus) {
-  const data: any = { status: newStatus };
+  const data: { status: TicketStatus; resolvedAt: Date | null } = { status: newStatus, resolvedAt: null };
   
   if (newStatus === 'RESOLVED' || newStatus === 'CLOSED') {
     data.resolvedAt = new Date();

@@ -1,52 +1,52 @@
+﻿@import "tailwindcss";
+
+/* Custom breakpoints (Tailwind v4). `xs` targets very small phones so the
+   video-call PiP thumbnails scale smoothly from tiny screens up to desktop. */
+@theme {
+  --breakpoint-xs: 25rem; /* 400px */
+}
+
 :root {
-  /* Core Colors */
-  --primary: #4F46E5;
-  --primary-hover: #4338CA;
-  --primary-light: #EEF2FF;
-  
-  --success: #10B981;
-  --warning: #F59E0B;
-  --danger: #EF4444;
-  
-  /* Neutral Colors (Light Theme) */
-  --bg-main: #F9FAFB;
-  --bg-card: #FFFFFF;
-  --text-main: #111827;
-  --text-muted: #6B7280;
-  --border-color: #E5E7EB;
-  
-  /* Layout */
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-light: #eef2ff;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --bg-main: #f8fafc;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  
-  /* Transitions */
+  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --shadow-md: 0 10px 30px -12px rgb(15 23 42 / 0.12);
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* Neutral Colors (Dark Theme) */
-    --bg-main: #030712;
-    --bg-card: #111827;
-    --text-main: #F9FAFB;
-    --text-muted: #9CA3AF;
-    --border-color: #1F2937;
-    
-    --primary-light: #1E1B4B;
+    --bg-main: #020617;
+    --bg-card: #0f172a;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #1e293b;
+    --primary-light: #1e1b4b;
   }
 }
 
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
   background-color: var(--bg-main);
   color: var(--text-main);
   font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -54,144 +54,160 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  letter-spacing: -0.011em;
+  letter-spacing: -0.01em;
   font-feature-settings: 'rlig' 1, 'calt' 1;
 }
 
-/* Utilities */
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1rem;
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
 }
 
-/* Typography */
-h1, h2, h3, h4, h5, h6 {
-  font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 0.5rem;
-  letter-spacing: -0.025em;
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
-h1 { font-size: 2rem; }
-h2 { font-size: 1.5rem; }
-h3 { font-size: 1.25rem; }
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
 
 a {
-  color: var(--primary);
+  color: inherit;
   text-decoration: none;
-  transition: color var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast);
 }
 
-a:hover {
-  color: var(--primary-hover);
-}
-
-/* Form Elements */
-input, select, textarea {
+input,
+select,
+textarea {
   width: 100%;
   padding: 0.625rem 0.75rem;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   background-color: var(--bg-card);
   color: var(--text-main);
-  font-family: inherit;
-  font-size: 0.875rem;
-  letter-spacing: -0.011em;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
-input:focus, select:focus, textarea:focus {
+input:focus,
+select:focus,
+textarea:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+  box-shadow: 0 0 0 3px rgb(79 70 229 / 0.14);
 }
 
 label {
   display: block;
-  font-size: 0.875rem;
-  font-weight: 500;
-  margin-bottom: 0.375rem;
   color: var(--text-main);
 }
 
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.625rem 1.25rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  font-family: inherit;
-  letter-spacing: -0.01em;
-  border-radius: var(--radius-md);
-  border: none;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.btn-primary {
-  background-color: var(--primary);
-  color: white;
-}
-
-.btn-primary:hover {
-  background-color: var(--primary-hover);
-  color: white;
-  transform: translateY(-1px);
-}
-
-.btn-primary:active {
-  transform: translateY(0);
-}
-
-.btn-secondary {
-  background-color: transparent;
-  border: 1px solid var(--border-color);
-  color: var(--text-main);
-}
-
-.btn-secondary:hover {
-  background-color: var(--bg-main);
-}
-
-/* Cards */
 .card {
   background-color: var(--bg-card);
-  border-radius: var(--radius-lg);
   border: 1px solid var(--border-color);
+  border-radius: 1rem;
   box-shadow: var(--shadow-sm);
-  padding: 1.5rem;
 }
 
-/* Helpers */
-.text-center { text-align: center; }
-.mt-4 { margin-top: 1rem; }
-.mb-4 { margin-bottom: 1rem; }
-.flex { display: flex; }
-.flex-col { flex-direction: column; }
-.items-center { align-items: center; }
-.justify-center { justify-content: center; }
-.justify-between { justify-content: space-between; }
-.gap-2 { gap: 0.5rem; }
-.gap-4 { gap: 1rem; }
-.w-full { width: 100%; }
-.text-muted { color: var(--text-muted); }
-.text-sm { font-size: 0.875rem; }
-
-/* Responsive Layout */
-.overflow-x-auto {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+/* ============================================================
+   Responsive video player ("Nonton Bersama" / Watch Party stage)
+   ------------------------------------------------------------
+   .player-stage  = the area the film is allowed to occupy. It becomes a
+                    size container so the 16:9 frame can size itself relative
+                    to the stage (not the viewport) — correct even with a top
+                    bar + controls eating vertical space.
+   .player-frame  = the locked 16:9 box, centred, that holds the iframe/video.
+   Goals: never clipped on mobile, no double scrollbars, auto-reflow on resize
+   and orientation change (pure CSS, no JS listeners).
+   ============================================================ */
+.player-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0; /* allow it to shrink inside a flex column */
+  overflow: hidden;
+  background-color: #000;
+  container-type: size; /* enables cqw/cqh units below */
 }
 
-/* Sidebar toggle classes */
+.player-frame {
+  position: relative;
+  /* Fit inside BOTH width and height of the stage while staying 16:9.
+     100cqw            -> full stage width
+     calc(100cqh*16/9) -> the width that a full-height 16:9 box would need
+     min() picks whichever keeps the whole frame visible (letterbox, no crop). */
+  width: min(100cqw, calc(100cqh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+  overflow: hidden;
+}
+
+/* Fallback for engines without `aspect-ratio` support (classic 56.25% trick).
+   Applied only when aspect-ratio is unsupported so modern browsers keep the
+   cleaner box model above. */
+@supports not (aspect-ratio: 16 / 9) {
+  .player-frame {
+    height: 0;
+    padding-bottom: 56.25%; /* 9 / 16 */
+  }
+}
+
+/* Fallback for engines without container query units: size against the
+   viewport instead so the frame is still responsive (approximation). */
+@supports not (width: 1cqw) {
+  .player-frame {
+    width: min(100%, calc((100dvh - 7rem) * 16 / 9));
+  }
+}
+
+/* The actual media fills the 16:9 frame edge-to-edge, no inner scrollbars. */
+.player-frame > iframe,
+.player-frame > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.player-frame > video {
+  object-fit: contain;
+  background-color: #000;
+}
+
+/* Decorative blurred backdrop that fills the letterbox bars behind the frame. */
+.player-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.player-frame {
+  z-index: 1; /* keep the real media above the backdrop */
+}
+
 .sidebar-overlay {
   display: none;
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgb(15 23 42 / 0.4);
   z-index: 40;
   backdrop-filter: blur(2px);
 }
@@ -212,30 +228,36 @@ label {
 }
 
 .hamburger-btn:hover {
-  background-color: var(--bg-main);
+  background-color: rgb(148 163 184 / 0.08);
 }
-
 
 @media (min-width: 769px) {
   .md\:hidden {
     display: none !important;
   }
-
 }
 
 @media (max-width: 768px) {
   .hamburger-btn {
-    display: flex;
+    display: inline-flex !important;
     align-items: center;
     justify-content: center;
   }
 
+  .mobile-close-btn {
+    display: block !important;
+  }
+
   .sidebar-container {
-    position: fixed;
+    position: fixed !important;
     top: 0;
     left: 0;
     height: 100vh;
+    width: 280px !important;
+    max-width: 85vw;
     transform: translateX(-100%);
+    z-index: 100;
+    box-shadow: 0 20px 40px rgb(15 23 42 / 0.16);
   }
 
   .sidebar-container.open {
@@ -243,14 +265,39 @@ label {
   }
 
   .sidebar-overlay.open {
-    display: block;
+    display: block !important;
+    z-index: 99;
   }
 
-  main {
-    width: 100%;
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
-  .mobile-p-4 {
-    padding: 1rem !important;
+  table {
+    min-width: 500px;
+  }
+
+  .card {
+    border-radius: 0.875rem;
+  }
+
+  .min-h-screen {
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+  }
+
+  button,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    min-height: 44px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
   }
 }

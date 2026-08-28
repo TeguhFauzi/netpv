@@ -87,8 +87,9 @@ export async function POST(request: Request) {
       }
     }, { status: 201 });
 
-  } catch (error: any) {
+  } catch (error) {
     console.error('Registration Error:', error);
+    void error;
     return NextResponse.json({ error: 'Terjadi kesalahan pada server. Coba lagi nanti.' }, { status: 500 });
   }
 }

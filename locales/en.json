@@ -1,33 +1,16 @@
 {
   "nav": {
     "home": "Home",
-    "packages": "Internet Plans",
-    "coverage": "Check Coverage",
+    "dualsync": "DualSync",
     "login": "Login",
-    "register": "Sign Up Now"
+    "register": "Sign Up"
   },
   "hero": {
-    "title1": "Fast & Stable Internet for ",
-    "title2": "Your Family",
-    "desc": "Enjoy buffer-free streaming, lag-free gaming, and seamless remote work with NetProvider. Unlimited without FUP.",
-    "cta_start": "Start Subscribing",
-    "cta_packages": "View Plans"
-  },
-  "packages": {
-    "title": "Choose a Plan That Fits Your Needs",
-    "desc": "Get unlimited internet connection with transparent pricing, no hidden fees.",
-    "month": "/ month",
-    "select": "Choose Plan",
-    "features": {
-      "unlimited": "Unlimited Quota",
-      "router": "Free Router",
-      "router_wifi6": "Free WiFi 6 Router",
-      "devices_small": "Suitable for 1-3 devices",
-      "devices_medium": "Suitable for 4-7 devices",
-      "priority_support": "Priority Support",
-      "low_ping": "Low & stable ping",
-      "static_ip": "Optional Static Public IP"
-    }
+    "title1": "Stay Connected with Your ",
+    "title2": "Partner",
+    "desc": "Monitor location and connection status privately. Manage joint savings with full transparency. Only for 2 people.",
+    "cta_start": "Get Started",
+    "cta_learn": "Learn More"
   },
   "coverage": {
     "title": "Check Coverage Availability",
@@ -37,35 +20,28 @@
     "check_btn": "Check Area",
     "available_title": "Area Covered!",
     "unavailable_title": "Not Available Yet",
-    "available_msg": "Great news! NetProvider network is available in \"%s\". Register now to enjoy fast internet!",
-    "unavailable_msg": "Sorry, NetProvider network is not yet available in \"%s\". We are working to expand our coverage.",
+    "available_msg": "Great news! Network is available in \"%s\".",
+    "unavailable_msg": "Sorry, network is not yet available in \"%s\".",
     "geo_not_supported": "Your browser does not support Geolocation.",
-    "geo_denied": "Location access denied. Please allow location access in your browser settings.",
+    "geo_denied": "Location access denied.",
     "geo_unavailable": "Location information unavailable.",
-    "geo_timeout": "Location request timed out. Please try again.",
+    "geo_timeout": "Location request timed out.",
     "geo_error": "An error occurred while getting your location."
   },
   "footer": {
-    "desc": "Providing the best internet service for your home and business. Connected faster, further.",
-    "services": "Services",
-    "services_personal": "Personal Plans",
-    "services_business": "Business Plans",
-    "services_coverage": "Check Coverage",
-    "help": "Help",
-    "help_center": "Help Center",
-    "contact": "Contact Us",
-    "terms": "Terms & Conditions",
+    "desc": "Keeping couples connected through map position and live chat.",
+    "about": "About",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact": "Contact",
     "rights": "All rights reserved."
   },
   "admin": {
     "sidebar": {
-      "title": "Admin Portal",
+      "title": "DualSync Admin",
       "dashboard": "Dashboard",
-      "packages": "Packages",
       "users": "Users",
-      "invoices": "Invoices",
       "tickets": "Tickets",
-      "coverage": "Coverage Areas",
       "logout": "Logout"
     },
     "dashboard": {
@@ -73,17 +49,17 @@
       "packages": "Packages",
       "active_subs": "Active Subs",
       "open_tickets": "Open Tickets",
-      "welcome_title": "Welcome to NetProvider Admin",
-      "welcome_desc": "Here you can manage your customers, packages, subscriptions, invoices, and support tickets. Use the sidebar to navigate to different sections of the admin portal."
+      "welcome_title": "Welcome to DualSync Admin",
+      "welcome_desc": "Manage customers, packages, subscriptions, invoices, and support tickets."
     }
   },
   "auth": {
     "login": {
-      "title": "Login to Your Account",
+      "title": "Welcome Back",
       "no_account": "Don't have an account?",
       "register_link": "Register now",
       "email_label": "Email Address",
-      "email_placeholder": "john@example.com",
+      "email_placeholder": "you@example.com",
       "password_label": "Password",
       "password_placeholder": "Enter password",
       "forgot_password": "Forgot password?",
@@ -94,24 +70,24 @@
       "register_success": "Registration successful! Please login with your new account."
     },
     "register": {
-      "title": "Register New Subscription",
-      "has_account": "Or",
-      "login_link": "login to your account",
+      "title": "Create Account",
+      "has_account": "Already have an account?",
+      "login_link": "Login here",
       "name_label": "Full Name",
-      "name_placeholder": "e.g. John Doe",
+      "name_placeholder": "Your name",
       "email_label": "Email Address",
-      "email_placeholder": "john@example.com",
-      "phone_label": "WhatsApp / Phone Number",
+      "email_placeholder": "you@example.com",
+      "phone_label": "Phone Number",
       "phone_placeholder": "081234567890",
-      "address_label": "Full Installation Address",
-      "address_placeholder": "123 Main Street, Apt 4B, City...",
+      "address_label": "Address",
+      "address_placeholder": "Your address",
       "password_label": "Password",
       "password_placeholder": "Minimum 8 characters",
-      "submit": "Register Now",
-      "loading": "Registering...",
+      "submit": "Register",
+      "loading": "Creating account...",
       "error_generic": "An error occurred during registration",
       "success_title": "Registration Successful!",
-      "success_desc": "Your account has been created. You will be redirected to the login page automatically..."
+      "success_desc": "Redirecting to login..."
     }
   }
 }

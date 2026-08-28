@@ -1,13 +1,12 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { Check } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { useTranslation } from '../providers/TranslationProvider';
 
 export default function RegistrationForm() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const packageId = searchParams.get('package') || '1';
   const dict = useTranslation();
   const t = dict.auth.register;
 
@@ -22,9 +21,6 @@ export default function RegistrationForm() {
 
     const formData = new FormData(e.currentTarget);
     const data = Object.fromEntries(formData.entries());
-    
-    // Include package selection
-    data.packageId = packageId;
 
     try {
       const res = await fetch('/api/auth/register', {
@@ -42,9 +38,9 @@ export default function RegistrationForm() {
       setSuccess(true);
       setTimeout(() => {
         router.push('/login?registered=true');
-      }, 3000);
-    } catch (err: any) {
-      setError(err.message);
+      }, 2500);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t.error_generic);
     } finally {
       setIsLoading(false);
     }
@@ -52,77 +48,59 @@ export default function RegistrationForm() {
 
   if (success) {
     return (
-      <div className="text-center py-8">
-        <div style={{ margin: '0 auto 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', height: '4rem', width: '4rem', borderRadius: '9999px', backgroundColor: '#d1fae5' }}>
-          <svg style={{ height: '2rem', width: '2rem', color: '#059669' }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
-          </svg>
+      <div className="py-8 text-center">
+        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100">
+          <Check className="h-8 w-8 text-emerald-600" strokeWidth={2.5} />
         </div>
-        <h3 style={{ fontSize: '1.25rem', fontWeight: 500, marginBottom: '0.5rem' }}>{t.success_title}</h3>
-        <p className="text-muted mt-2">
-          {t.success_desc}
-        </p>
+        <h3 className="text-lg font-semibold text-slate-900">{t.success_title}</h3>
+        <p className="mt-2 text-sm text-slate-600">{t.success_desc}</p>
       </div>
     );
   }
 
+  const inputClass = 'w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-500/10';
+  const labelClass = 'mb-2 block text-sm font-medium text-slate-700';
+
   return (
-    <form className="flex-col gap-4 mt-4" style={{ display: 'flex' }} onSubmit={handleSubmit}>
+    <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
       {error && (
-        <div style={{ backgroundColor: '#fef2f2', borderLeft: '4px solid #ef4444', padding: '1rem', borderRadius: 'var(--radius-md)' }}>
-          <div style={{ display: 'flex' }}>
-            <div style={{ flexShrink: 0 }}>
-              <svg style={{ height: '1.25rem', width: '1.25rem', color: '#ef4444' }} viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-              </svg>
-            </div>
-            <div style={{ marginLeft: '0.75rem' }}>
-              <p style={{ color: '#b91c1c', fontSize: '0.875rem', fontWeight: 500, margin: 0 }}>{error}</p>
-            </div>
-          </div>
+        <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3">
+          <p className="m-0 text-sm font-medium text-red-700">{error}</p>
         </div>
       )}
 
-      <div style={{ marginBottom: '1rem' }}>
-        <label htmlFor="name">{t.name_label}</label>
-        <div>
-          <input id="name" name="name" type="text" required placeholder={t.name_placeholder} />
-        </div>
+      <div>
+        <label htmlFor="name" className={labelClass}>{t.name_label}</label>
+        <input id="name" name="name" type="text" required placeholder={t.name_placeholder} className={inputClass} />
       </div>
 
-      <div style={{ marginBottom: '1rem' }}>
-        <label htmlFor="email">{t.email_label}</label>
-        <div>
-          <input id="email" name="email" type="email" autoComplete="email" required placeholder={t.email_placeholder} />
-        </div>
+      <div>
+        <label htmlFor="email" className={labelClass}>{t.email_label}</label>
+        <input id="email" name="email" type="email" autoComplete="email" required placeholder={t.email_placeholder} className={inputClass} />
       </div>
 
-      <div style={{ marginBottom: '1rem' }}>
-        <label htmlFor="phone">{t.phone_label}</label>
-        <div>
-          <input id="phone" name="phone" type="tel" required placeholder={t.phone_placeholder} />
-        </div>
+      <div>
+        <label htmlFor="phone" className={labelClass}>{t.phone_label}</label>
+        <input id="phone" name="phone" type="tel" required placeholder={t.phone_placeholder} className={inputClass} />
       </div>
 
-      <div style={{ marginBottom: '1rem' }}>
-        <label htmlFor="address">{t.address_label}</label>
-        <div>
-          <textarea id="address" name="address" rows={3} required placeholder={t.address_placeholder}></textarea>
-        </div>
+      <div>
+        <label htmlFor="address" className={labelClass}>{t.address_label}</label>
+        <textarea id="address" name="address" rows={3} required placeholder={t.address_placeholder} className={`${inputClass} resize-y`}></textarea>
       </div>
 
-      <div style={{ marginBottom: '1rem' }}>
-        <label htmlFor="password">{t.password_label}</label>
-        <div>
-          <input id="password" name="password" type="password" autoComplete="new-password" required placeholder={t.password_placeholder} minLength={8} />
-        </div>
+      <div>
+        <label htmlFor="password" className={labelClass}>{t.password_label}</label>
+        <input id="password" name="password" type="password" autoComplete="new-password" required placeholder={t.password_placeholder} minLength={8} className={inputClass} />
       </div>
 
-      <div style={{ paddingTop: '0.5rem' }}>
-        <button type="submit" disabled={isLoading} className="btn btn-primary w-full">
-          {isLoading ? t.loading : t.submit}
-        </button>
-      </div>
+      <button
+        type="submit"
+        disabled={isLoading}
+        className="mt-2 inline-flex h-11 w-full items-center justify-center rounded-xl bg-slate-900 px-4 text-sm font-medium text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-70"
+      >
+        {isLoading ? t.loading : t.submit}
+      </button>
     </form>
   );
 }

@@ -3,14 +3,15 @@
 import React, { createContext, useContext, ReactNode } from 'react';
 
 // Create context for the dictionary
-const TranslationContext = createContext<any>(null);
+export type Dictionary = typeof import('../../locales/en.json');
+const TranslationContext = createContext<Dictionary | null>(null);
 
 export function TranslationProvider({ 
   children, 
   dictionary 
 }: { 
   children: ReactNode; 
-  dictionary: any; 
+  dictionary: Dictionary; 
 }) {
   return (
     <TranslationContext.Provider value={dictionary}>

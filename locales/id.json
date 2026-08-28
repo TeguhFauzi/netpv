@@ -1,71 +1,57 @@
 {
   "nav": {
     "home": "Beranda",
-    "packages": "Paket Internet",
-    "coverage": "Cek Area",
+    "dualsync": "DualSync",
     "login": "Login",
-    "register": "Daftar Sekarang"
+    "register": "Daftar"
   },
   "hero": {
-    "title1": "Internet Cepat & Stabil untuk ",
-    "title2": "Keluarga Anda",
-    "desc": "Nikmati streaming tanpa buffering, main game tanpa lag, dan bekerja dari rumah dengan lancar bersama NetProvider. Unlimited tanpa FUP.",
-    "cta_start": "Mulai Berlangganan",
-    "cta_packages": "Lihat Paket"
-  },
-  "packages": {
-    "title": "Pilih Paket Sesuai Kebutuhan",
-    "desc": "Dapatkan koneksi internet unlimited dengan harga transparan, tanpa biaya tersembunyi.",
-    "month": "/ bulan",
-    "select": "Pilih Paket",
-    "features": {
-      "unlimited": "Unlimited Kuota",
-      "router": "Gratis Router",
-      "router_wifi6": "Gratis Router WiFi 6",
-      "devices_small": "Cocok untuk 1-3 perangkat",
-      "devices_medium": "Cocok untuk 4-7 perangkat",
-      "priority_support": "Prioritas Support",
-      "low_ping": "Ping rendah & stabil",
-      "static_ip": "IP Publik Statis Opsional"
-    }
+    "title1": "Tetap Terhubung dengan ",
+    "title2": "Pasangan",
+    "desc": "Pantau posisi pasangan di peta dan tetap terhubung lewat live chat secara privat. Hanya untuk 2 orang.",
+    "cta_start": "Mulai Sekarang",
+    "cta_learn": "Pelajari Fitur"
   },
   "coverage": {
     "title": "Cek Ketersediaan Area",
-    "desc": "Masukkan alamat Anda atau gunakan deteksi lokasi otomatis untuk melihat ketersediaan jaringan.",
-    "placeholder": "Kecamatan / Kelurahan / Kode Pos",
+    "desc": "Masukkan alamat Anda atau gunakan deteksi lokasi otomatis untuk cek ketersediaan jaringan.",
+    "placeholder": "Kelurahan / Kecamatan / Kode Pos",
     "detect_location": "Deteksi lokasi otomatis",
     "check_btn": "Cek Area",
-    "available_title": "Area Terjangkau!",
+    "available_title": "Area Tersedia!",
     "unavailable_title": "Belum Tersedia",
-    "available_msg": "Selamat! Jaringan NetProvider tersedia di area \"%s\". Segera daftar untuk menikmati internet cepat!",
-    "unavailable_msg": "Maaf, jaringan NetProvider belum tersedia di area \"%s\". Kami sedang berusaha memperluas jangkauan.",
-    "geo_not_supported": "Browser Anda tidak mendukung fitur Geolocation.",
-    "geo_denied": "Akses lokasi ditolak. Silakan izinkan akses lokasi di pengaturan browser Anda.",
+    "available_msg": "Kab хорошая новость! Jaringan tersedia di \"%s\".",
+    "unavailable_msg": "Maaf, jaringan belum tersedia di \"%s\".",
+    "geo_not_supported": "Browser tidak mendukung Geolocation.",
+    "geo_denied": "Akses lokasi ditolak.",
     "geo_unavailable": "Informasi lokasi tidak tersedia.",
-    "geo_timeout": "Permintaan lokasi timeout. Silakan coba lagi.",
-    "geo_error": "Terjadi kesalahan saat mengambil lokasi."
+    "geo_timeout": "Permintaan lokasi waktu habis.",
+    "geo_error": "Terjadi kesalahan saat mendapatkan lokasi."
+  },
+  "dualsync": {
+    "title": "Aplikasi Posisi & Chat Pasangan",
+    "desc": "Dirancang khusus untuk pasangan dengan privasi maksimal.",
+    "features": {
+      "location": "Posisi Peta Real-time",
+      "savings": "Live Chat",
+      "privacy": "Privasi Terjamin",
+      "tracking": "GPS + Provider Tracking"
+    }
   },
   "footer": {
-    "desc": "Memberikan layanan internet terbaik untuk rumah dan bisnis Anda. Terkoneksi lebih cepat, lebih jauh.",
-    "services": "Layanan",
-    "services_personal": "Paket Personal",
-    "services_business": "Paket Bisnis",
-    "services_coverage": "Cek Jangkauan",
-    "help": "Bantuan",
-    "help_center": "Pusat Bantuan",
-    "contact": "Hubungi Kami",
-    "terms": "Syarat & Ketentuan",
-    "rights": "All rights reserved."
+    "desc": "Menghubungkan pasangan lewat posisi peta dan chat.",
+    "about": "Tentang",
+    "privacy": "Privasi",
+    "terms": "Ketentuan",
+    "contact": "Kontak",
+    "rights": "Semua hak dilindungi."
   },
   "admin": {
     "sidebar": {
-      "title": "Admin Portal",
+      "title": "DualSync Admin",
       "dashboard": "Dashboard",
-      "packages": "Paket",
       "users": "Pengguna",
-      "invoices": "Tagihan",
       "tickets": "Tiket",
-      "coverage": "Area Jangkauan",
       "logout": "Keluar"
     },
     "dashboard": {
@@ -73,17 +59,17 @@
       "packages": "Paket",
       "active_subs": "Langganan Aktif",
       "open_tickets": "Tiket Terbuka",
-      "welcome_title": "Selamat Datang di Admin NetProvider",
-      "welcome_desc": "Di sini Anda dapat mengelola pelanggan, paket, langganan, tagihan, dan tiket dukungan. Gunakan sidebar untuk navigasi ke berbagai bagian portal admin."
+      "welcome_title": "Selamat Datang di DualSync Admin",
+      "welcome_desc": "Kelola pelanggan, paket, langganan, tagihan, dan tiket dukungan."
     }
   },
   "auth": {
     "login": {
-      "title": "Login ke Akun Anda",
+      "title": "Selamat Datang",
       "no_account": "Belum punya akun?",
       "register_link": "Daftar sekarang",
       "email_label": "Alamat Email",
-      "email_placeholder": "budi@example.com",
+      "email_placeholder": "anda@example.com",
       "password_label": "Password",
       "password_placeholder": "Masukkan password",
       "forgot_password": "Lupa password?",
@@ -94,24 +80,24 @@
       "register_success": "Pendaftaran berhasil! Silakan login dengan akun baru Anda."
     },
     "register": {
-      "title": "Daftar Langganan Baru",
-      "has_account": "Atau",
-      "login_link": "login ke akun Anda",
+      "title": "Buat Akun",
+      "has_account": "Sudah punya akun?",
+      "login_link": "Login di sini",
       "name_label": "Nama Lengkap",
-      "name_placeholder": "Contoh: Budi Santoso",
+      "name_placeholder": "Nama Anda",
       "email_label": "Alamat Email",
-      "email_placeholder": "budi@example.com",
-      "phone_label": "Nomor WhatsApp / HP",
+      "email_placeholder": "anda@example.com",
+      "phone_label": "Nomor HP",
       "phone_placeholder": "081234567890",
-      "address_label": "Alamat Pemasangan Lengkap",
-      "address_placeholder": "Jln. Mawar No 12, RT 01/RW 02, Jakarta...",
+      "address_label": "Alamat",
+      "address_placeholder": "Alamat Anda",
       "password_label": "Password",
       "password_placeholder": "Minimal 8 karakter",
-      "submit": "Daftar Sekarang",
-      "loading": "Mendaftarkan...",
+      "submit": "Daftar",
+      "loading": "Membuat akun...",
       "error_generic": "Terjadi kesalahan saat pendaftaran",
       "success_title": "Pendaftaran Berhasil!",
-      "success_desc": "Akun Anda telah berhasil dibuat. Anda akan dialihkan ke halaman login secara otomatis..."
+      "success_desc": "Mengalihkan ke halaman login..."
     }
   }
 }

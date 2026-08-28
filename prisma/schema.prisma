@@ -9,6 +9,7 @@ datasource db {
 enum Role {
   CUSTOMER
   ADMIN
+  SUPERADMIN
 }
 
 enum UserStatus {
@@ -43,27 +44,32 @@ enum TicketStatus {
 }
 
 model User {
-  id             String        @id @default(cuid())
+  id             String     @id @default(cuid())
   name           String?
-  email          String?       @unique
+  email          String?    @unique
   emailVerified  DateTime?
   image          String?
-  phone          String?       @unique
+  phone          String?    @unique
   passwordHash   String?
-  role           Role          @default(CUSTOMER)
+  role           Role       @default(CUSTOMER)
   address        String?
   coverageAreaId String?
-  status         UserStatus    @default(ACTIVE)
-  createdAt      DateTime      @default(now())
-  updatedAt      DateTime      @updatedAt
+  status         UserStatus @default(ACTIVE)
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
 
-  coverageArea    CoverageArea?  @relation(fields: [coverageAreaId], references: [id])
+  coverageArea    CoverageArea?   @relation(fields: [coverageAreaId], references: [id])
   subscriptions   Subscription[]
-  tickets         Ticket[]       @relation("UserTickets")
-  assignedTickets Ticket[]       @relation("AssignedTickets")
+  tickets         Ticket[]        @relation("UserTickets")
+  assignedTickets Ticket[]        @relation("AssignedTickets")
   notifications   Notification[]
   accounts        Account[]
   sessions        Session[]
+  couple          Couple?         @relation(fields: [coupleId], references: [id])
+  coupleId        String?
+  coupleUsers     CoupleUser[]
+  connectionLogs  ConnectionLog[]
+  messages        Message[]
 }
 
 // NextAuth Required Models
@@ -104,70 +110,70 @@ model VerificationToken {
 
 // ISP Domain Models
 model Package {
-  id          String         @id @default(cuid())
+  id          String  @id @default(cuid())
   name        String
   speedMbps   Int
   price       Float
   description String?
-  isActive    Boolean        @default(true)
-  
+  isActive    Boolean @default(true)
+
   subscriptions Subscription[]
 }
 
 model Subscription {
-  id         String             @id @default(cuid())
-  userId     String
-  packageId  String
-  status     SubscriptionStatus @default(ACTIVE)
-  startDate  DateTime           @default(now())
-  endDate    DateTime?
-  createdAt  DateTime           @default(now())
-  updatedAt  DateTime           @updatedAt
+  id        String             @id @default(cuid())
+  userId    String
+  packageId String
+  status    SubscriptionStatus @default(ACTIVE)
+  startDate DateTime           @default(now())
+  endDate   DateTime?
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
 
-  user       User      @relation(fields: [userId], references: [id])
-  package    Package   @relation(fields: [packageId], references: [id])
-  invoices   Invoice[]
+  user     User      @relation(fields: [userId], references: [id])
+  package  Package   @relation(fields: [packageId], references: [id])
+  invoices Invoice[]
 }
 
 model Invoice {
   id             String        @id @default(cuid())
   subscriptionId String
-  period         String        // e.g. "2026-08"
+  period         String // e.g. "2026-08"
   amount         Float
   dueDate        DateTime
   status         InvoiceStatus @default(UNPAID)
   paidAt         DateTime?
   createdAt      DateTime      @default(now())
 
-  subscription   Subscription  @relation(fields: [subscriptionId], references: [id])
-  payments       Payment[]
+  subscription Subscription @relation(fields: [subscriptionId], references: [id])
+  payments     Payment[]
 }
 
 model Payment {
-  id          String        @id @default(cuid())
-  invoiceId   String
-  method      String?
-  amount      Float
-  status      PaymentStatus @default(PENDING)
-  gatewayRef  String?
-  paidAt      DateTime?
-  createdAt   DateTime      @default(now())
+  id         String        @id @default(cuid())
+  invoiceId  String
+  method     String?
+  amount     Float
+  status     PaymentStatus @default(PENDING)
+  gatewayRef String?
+  paidAt     DateTime?
+  createdAt  DateTime      @default(now())
 
-  invoice     Invoice       @relation(fields: [invoiceId], references: [id])
+  invoice Invoice @relation(fields: [invoiceId], references: [id])
 }
 
 model Ticket {
   id          String       @id @default(cuid())
   userId      String
-  category    String       // e.g. "NETWORK_ISSUE", "BILLING"
+  category    String // e.g. "NETWORK_ISSUE", "BILLING"
   description String       @db.Text
   status      TicketStatus @default(OPEN)
   assignedTo  String?
   createdAt   DateTime     @default(now())
   resolvedAt  DateTime?
 
-  user        User  @relation("UserTickets", fields: [userId], references: [id])
-  assignee    User? @relation("AssignedTickets", fields: [assignedTo], references: [id])
+  user     User  @relation("UserTickets", fields: [userId], references: [id])
+  assignee User? @relation("AssignedTickets", fields: [assignedTo], references: [id])
 }
 
 model CoverageArea {
@@ -176,10 +182,10 @@ model CoverageArea {
   district    String
   latitude    Float?
   longitude   Float?
-  radius      Int?    // In meters
+  radius      Int? // In meters
   isAvailable Boolean @default(true)
 
-  users       User[]
+  users User[]
 }
 
 model Notification {
@@ -190,5 +196,79 @@ model Notification {
   isRead    Boolean  @default(false)
   createdAt DateTime @default(now())
 
-  user      User     @relation(fields: [userId], references: [id])
+  user User @relation(fields: [userId], references: [id])
+}
+
+// ==================== DUALSYNC MODELS ====================
+
+enum CoupleRole {
+  HUSBAND
+  WIFE
+}
+
+enum CoupleStatus {
+  PENDING
+  PAIRED
+}
+
+enum TrackingType {
+  GPS
+  PROVIDER
+  OFFLINE
+}
+
+model Couple {
+  id        String       @id @default(cuid())
+  pairCode  String       @unique
+  status    CoupleStatus @default(PENDING)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  users       User[]
+  coupleUsers CoupleUser[]
+  messages    Message[]
+}
+
+model CoupleUser {
+  id        String     @id @default(cuid())
+  coupleId  String
+  userId    String
+  role      CoupleRole
+  createdAt DateTime   @default(now())
+
+  couple Couple @relation(fields: [coupleId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([coupleId, userId])
+}
+
+model ConnectionLog {
+  id           String       @id @default(cuid())
+  userId       String
+  trackingType TrackingType @default(PROVIDER)
+  latitude     Float?
+  longitude    Float?
+  ipAddress    String?
+  ispName      String?
+  city         String?
+  region       String?
+  isOnline     Boolean      @default(true)
+  lastSeen     DateTime?    @default(now())
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  coupleId  String
+  senderId  String
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+
+  couple Couple @relation(fields: [coupleId], references: [id], onDelete: Cascade)
+  sender User   @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([coupleId, createdAt])
 }

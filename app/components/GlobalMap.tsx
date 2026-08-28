@@ -72,7 +72,7 @@ export default function GlobalMap({ areas }: Props) {
                   strokeWidth="2" 
                 />
                 
-                {/* NetProvider Logo clipped to circle */}
+                {/* DualSync Logo clipped to circle */}
                 <image 
                   href="/icon.png" 
                   x="0" y="0" width="100" height="100" 

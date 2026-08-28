@@ -73,7 +73,7 @@ function SearchField({ setPosition }: { setPosition: (pos: [number, number]) => 
     });
 
     map.addControl(searchControl);
-    
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     map.on('geosearch/showlocation', (result: any) => {
       if (result && result.location) {
         setPositionRef.current([result.location.y, result.location.x]);
@@ -84,7 +84,6 @@ function SearchField({ setPosition }: { setPosition: (pos: [number, number]) => 
       map.removeControl(searchControl);
       map.off('geosearch/showlocation');
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map]);
 
   return null;
@@ -95,11 +94,13 @@ export default function MapComponent({
   initialLng,
   initialRadius = 5000,
   onLocationChange,
-  onRadiusChange,
+  onRadiusChange: _onRadiusChange,
   onAddressChange,
   readOnly = false,
 }: MapComponentProps) {
   // Default to Indonesia center if no initial coordinates
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const _radius = initialRadius;
   const defaultCenter: [number, number] = [-2.5489, 118.0149];
   const [position, setPositionState] = useState<[number, number] | null>(
     initialLat && initialLng ? [initialLat, initialLng] : null
@@ -127,7 +128,7 @@ export default function MapComponent({
     }
   };
 
-  const markerRef = useRef<any>(null);
+  const markerRef = useRef<L.Marker | null>(null);
   
   const markerEventHandlers = {
     dragend() {

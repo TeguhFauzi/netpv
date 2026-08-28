@@ -1,0 +1,115 @@
+mutation CreateUser {
+  user_insert(data: {id_expr: "auth.uid", displayName: "Test User", email: "test@example.com"})
+}
+
+mutation UpdateUser($data: User_Data!) @auth(level: USER) {
+  user_update(key: {id_expr: "auth.uid"}, data: $data)
+}
+
+mutation DeleteUser @auth(level: USER) {
+  user_delete(key: {id_expr: "auth.uid"})
+}
+
+query GetUser @auth(level: USER) {
+  user(key: {id_expr: "auth.uid"}) {
+    displayName email bio location profilePictureUrl
+  }
+}
+
+query ListAllUsers @auth(level: PUBLIC, insecureReason: "Listing public user profiles") {
+  users {
+    id displayName bio
+  }
+}
+
+mutation CreateSkill($data: Skill_Data!) @auth(level: USER) {
+  skill_insert(data: $data)
+}
+
+mutation UpdateSkill($id: UUID!, $data: Skill_Data!) @auth(level: USER) {
+  skill_update(id: $id, data: $data)
+}
+
+mutation DeleteSkill($id: UUID!) @auth(level: USER) {
+  skill_delete(id: $id)
+}
+
+query GetSkill($id: UUID!) @auth(level: PUBLIC, insecureReason: "Public skill listing") {
+  skill(id: $id) {
+    name category description owner { displayName }
+  }
+}
+
+query ListSkills @auth(level: PUBLIC, insecureReason: "Public skill listing") {
+  skills {
+    name category description
+  }
+}
+
+mutation CreateSession($data: Session_Data!) @auth(level: USER) {
+  session_insert(data: $data)
+}
+
+mutation UpdateSession($id: UUID!, $data: Session_Data!) @auth(level: USER) {
+  session_update(id: $id, data: $data)
+}
+
+mutation DeleteSession($id: UUID!) @auth(level: USER) {
+  session_delete(id: $id)
+}
+
+query GetSession($id: UUID!) @auth(level: USER) {
+  session(id: $id) {
+    status scheduledDate feedback rating
+  }
+}
+
+query ListMySessions @auth(level: USER) {
+  sessions(where: {_or: [{initiatorId: {eq_expr: "auth.uid"}}, {providerId: {eq_expr: "auth.uid"}}]}) {
+    status scheduledDate
+  }
+}
+
+mutation CreateRequest($data: Request_Data!) @auth(level: USER) {
+  request_insert(data: $data)
+}
+
+mutation DeleteRequest($id: UUID!) @auth(level: USER) {
+  request_delete(id: $id)
+}
+
+query GetRequest($id: UUID!) @auth(level: USER) {
+  request(id: $id) {
+    message timestamp sender { displayName } skill { name }
+  }
+}
+
+query ListRequestsForMe @auth(level: USER) {
+  requests(where: {skill: {ownerId: {eq_expr: "auth.uid"}}}) {
+    message timestamp sender { displayName }
+  }
+}
+
+mutation CreateReview($data: Review_Data!) @auth(level: USER) {
+  review_insert(data: $data)
+}
+
+mutation UpdateReview($id: UUID!, $data: Review_Data!) @auth(level: USER) {
+  review_update(id: $id, data: $data)
+}
+
+mutation DeleteReview($id: UUID!) @auth(level: USER) {
+  review_delete(id: $id)
+}
+
+query GetReview($id: UUID!) @auth(level: PUBLIC, insecureReason: "Public reviews") {
+  review(id: $id) {
+    rating comment session { id } author { displayName }
+  }
+}
+
+query ListReviews @auth(level: PUBLIC, insecureReason: "Public reviews") {
+  reviews {
+    rating comment
+  }
+}
