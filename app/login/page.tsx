@@ -28,13 +28,7 @@ export default async function LoginPage() {
                 {t.title}
               </h1>
               <p className="mt-3 text-sm text-slate-600 sm:text-base">
-                Masuk untuk melanjutkan sinkronisasi bersama pasangan.
-              </p>
-              <p className="mt-2 text-sm text-slate-500">
-                {t.no_account}{' '}
-                <Link href="/register" className="font-medium text-slate-900 underline decoration-slate-300 underline-offset-4 hover:decoration-slate-900">
-                  {t.register_link}
-                </Link>
+                Masuk untuk melanjutkan.
               </p>
             </div>
 

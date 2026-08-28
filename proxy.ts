@@ -1,35 +1,32 @@
 import { withAuth } from "next-auth/middleware";
 import { NextResponse } from "next/server";
 
-// Aplikasi ini hanya untuk 2 akun couple internal:
-// SUPERADMIN (tfauzyy) dan ADMIN (amrhdla). Keduanya punya akses & menu yang sama.
-const PRIVILEGED_ROLES = ["SUPERADMIN", "ADMIN"];
-
 export default withAuth(
   function middleware(req) {
     const token = req.nextauth.token;
     const path = req.nextUrl.pathname;
-    const isPrivileged = PRIVILEGED_ROLES.includes(token?.role as string);
 
-    // Sudah login lalu membuka halaman auth -> arahkan ke dashboard couple
-    if (path.startsWith("/login") || path.startsWith("/register")) {
-      if (token) {
-        return NextResponse.redirect(new URL("/dualsync", req.url));
-      }
-      return NextResponse.next();
-    }
-
-    // Root -> dashboard couple untuk user yang sudah login
+    // Root -> langsung ke login jika belum login, ke dashboard jika sudah
     if (path === "/") {
       if (token) {
         return NextResponse.redirect(new URL("/dualsync", req.url));
       }
-      return NextResponse.next();
+      return NextResponse.redirect(new URL("/login", req.url));
     }
 
-    // Area /admin dan /dualsync hanya untuk role internal (SUPERADMIN/ADMIN)
-    if ((path.startsWith("/admin") || path.startsWith("/dualsync")) && !isPrivileged) {
+    // /login dan /register sudah tidak digunakan, arahkan ke /login
+    if (path.startsWith("/login") || path.startsWith("/register")) {
+      if (token) {
+        return NextResponse.redirect(new URL("/dualsync", req.url));
+      }
       return NextResponse.redirect(new URL("/login", req.url));
+    }
+
+    // Area /admin dan /dualsync hanya untuk user yang sudah login
+    if (path.startsWith("/admin") || path.startsWith("/dualsync")) {
+      if (!token) {
+        return NextResponse.redirect(new URL("/login", req.url));
+      }
     }
   },
   {
@@ -39,7 +36,7 @@ export default withAuth(
         if (path.startsWith("/admin") || path.startsWith("/dualsync")) {
           return !!token;
         }
-        return true; // Halaman publik (landing, login, register) tetap terbuka
+        return true;
       },
     },
     secret: process.env.NEXTAUTH_SECRET,
@@ -47,5 +44,5 @@ export default withAuth(
 );
 
 export const config = {
-  matcher: ["/", "/admin/:path*", "/dualsync/:path*", "/login", "/register"],
+  matcher: ["/:path*", "/dualsync/:path*"],
 };

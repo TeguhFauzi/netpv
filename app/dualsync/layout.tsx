@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 import { DualSyncProvider } from './DualSyncContext';
 import { RealtimeProvider } from './RealtimeContext';
 import { DualSyncNav } from './components/DualSyncNav';
-import { SetupScreen } from './components/SetupScreen';
 import { DashboardData } from '@/types/dualsync';
 
 export default function DualSyncLayout({ children }: { children: React.ReactNode }) {
@@ -14,11 +13,6 @@ export default function DualSyncLayout({ children }: { children: React.ReactNode
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<DashboardData | null>(null);
-  const [showSetup, setShowSetup] = useState(false);
-  const [pairCode, setPairCode] = useState('');
-  const [joinCode, setJoinCode] = useState('');
-  const [creating, setCreating] = useState(false);
-  const [joining, setJoining] = useState(false);
   const [error, setError] = useState('');
 
   const fetchDashboard = useCallback(async () => {
@@ -27,11 +21,12 @@ export default function DualSyncLayout({ children }: { children: React.ReactNode
       if (res.ok) {
         const dashboardData = await res.json();
         setData(dashboardData);
-      } else if (res.status === 404) {
-        setShowSetup(true);
+      } else {
+        setError('Gagal memuat data');
       }
     } catch (err) {
       console.error('Failed to fetch dashboard:', err);
+      setError('Terjadi kesalahan');
     } finally {
       setLoading(false);
     }
@@ -45,52 +40,6 @@ export default function DualSyncLayout({ children }: { children: React.ReactNode
     }
   }, [status, router, fetchDashboard]);
 
-  const createCouple = async () => {
-    setCreating(true);
-    setError('');
-    try {
-      const res = await fetch('/api/dualsync/create-couple', { method: 'POST' });
-      const result = await res.json();
-      if (res.ok) {
-        setPairCode(result.pairCode);
-        fetchDashboard();
-      } else {
-        setError(result.error || 'Gagal membuat kode pairing');
-      }
-    } catch {
-      setError('Terjadi kesalahan koneksi');
-    } finally {
-      setCreating(false);
-    }
-  };
-
-  const joinCouple = async () => {
-    if (!joinCode.trim()) {
-      setError('Silakan masukkan kode pairing');
-      return;
-    }
-    setJoining(true);
-    setError('');
-    try {
-      const res = await fetch('/api/dualsync/join-couple', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pairCode: joinCode.trim() })
-      });
-      const result = await res.json();
-      if (res.ok) {
-        setShowSetup(false);
-        fetchDashboard();
-      } else {
-        setError(result.error || 'Gagal bergabung dengan pasangan');
-      }
-    } catch {
-      setError('Terjadi kesalahan koneksi');
-    } finally {
-      setJoining(false);
-    }
-  };
-
   if (loading || status === 'loading') {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
@@ -102,20 +51,19 @@ export default function DualSyncLayout({ children }: { children: React.ReactNode
     );
   }
 
-  if (showSetup || !data?.partner) {
+  if (error || !data) {
     return (
-      <SetupScreen
-        error={error}
-        pairCode={pairCode}
-        joinCode={joinCode}
-        creating={creating}
-        joining={joining}
-        setJoinCode={setJoinCode}
-        setPairCode={setPairCode}
-        setShowSetup={setShowSetup}
-        createCouple={createCouple}
-        joinCouple={joinCouple}
-      />
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <p className="text-gray-600 mb-4">{error || 'Memuat data...'}</p>
+          <button 
+            onClick={fetchDashboard}
+            className="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium"
+          >
+            Coba Lagi
+          </button>
+        </div>
+      </div>
     );
   }
 

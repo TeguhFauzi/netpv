@@ -1,16 +1,14 @@
 ﻿'use client';
 
 import { useState } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { signIn } from 'next-auth/react';
 import { useTranslation } from '../providers/TranslationProvider';
 
 export default function LoginForm() {
-  const searchParams = useSearchParams();
   const router = useRouter();
   const dict = useTranslation();
   const t = dict.auth.login;
-  const justRegistered = searchParams.get('registered') === 'true';
 
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
@@ -48,12 +46,6 @@ export default function LoginForm() {
 
   return (
     <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
-      {justRegistered && (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3">
-          <p className="m-0 text-sm font-medium text-emerald-700">{t.register_success}</p>
-        </div>
-      )}
-
       {error && (
         <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3">
           <p className="m-0 text-sm font-medium text-red-700">{error}</p>

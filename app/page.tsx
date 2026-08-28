@@ -32,18 +32,18 @@ export default async function LandingPage() {
   const steps = [
     {
       number: '01',
-      title: 'Daftar',
-      desc: 'Buat akun dan dapatkan kode pairing pribadi.',
+      title: 'Masuk',
+      desc: 'Login dengan akun yang sudah didaftarkan.',
     },
     {
       number: '02',
-      title: 'Hubungkan',
-      desc: 'Pasangan memasukkan kode yang sama untuk mulai sinkron.',
+      title: 'Lacak',
+      desc: 'Pantau posisi dan status pasangan secara real-time.',
     },
     {
       number: '03',
-      title: 'Gunakan',
-      desc: 'Pantau posisi peta, status, dan chat dari satu tempat.',
+      title: 'Terhubung',
+      desc: 'Chat dan pantau lokasi pasangan dari satu tempat.',
     },
   ];
 
@@ -65,9 +65,8 @@ export default async function LandingPage() {
 
           <div className="flex items-center gap-2 sm:gap-4">
             <LanguageToggle currentLocale={currentLocale} />
-            <Link href="/login" className="hidden text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 sm:inline-flex">Masuk</Link>
-            <Link href="/register" className="inline-flex h-10 items-center justify-center rounded-xl bg-slate-900 px-4 text-sm font-medium text-white transition-colors hover:bg-slate-800">
-              Daftar
+            <Link href="/login" className="inline-flex h-10 items-center justify-center rounded-xl bg-slate-900 px-4 text-sm font-medium text-white transition-colors hover:bg-slate-800">
+              Masuk
             </Link>
           </div>
         </div>
@@ -90,8 +89,8 @@ export default async function LandingPage() {
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row">
-                <Link href="/register" className="inline-flex h-11 items-center justify-center rounded-xl bg-slate-900 px-6 text-sm font-medium text-white transition-colors hover:bg-slate-800">
-                  Mulai sekarang
+                <Link href="/login" className="inline-flex h-11 items-center justify-center rounded-xl bg-slate-900 px-6 text-sm font-medium text-white transition-colors hover:bg-slate-800">
+                  Masuk
                 </Link>
                 <Link href="#fitur" className="inline-flex h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-6 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100">
                   Lihat fitur
@@ -219,10 +218,7 @@ export default async function LandingPage() {
               Struktur, spasi, dan ukuran elemen sudah dibuat lebih stabil agar tampilan tetap elegan di layar besar maupun kecil.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link href="/register" className="inline-flex h-11 items-center justify-center rounded-xl bg-white px-6 text-sm font-medium text-slate-950 transition-colors hover:bg-slate-100">
-                Coba DualSync
-              </Link>
-              <Link href="/login" className="inline-flex h-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-6 text-sm font-medium text-white transition-colors hover:bg-white/10">
+              <Link href="/login" className="inline-flex h-11 items-center justify-center rounded-xl bg-white px-6 text-sm font-medium text-slate-950 transition-colors hover:bg-slate-100">
                 Masuk
               </Link>
             </div>
