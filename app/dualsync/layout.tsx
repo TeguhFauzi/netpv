@@ -72,8 +72,8 @@ export default function DualSyncLayout({ children }: { children: React.ReactNode
       <RealtimeProvider
         coupleId={data.coupleId}
         myUserId={data.myUserId}
-        partnerId={data.partner.id}
-        partnerName={data.partner.name}
+        partnerId={data.partner?.id ?? null}
+        partnerName={data.partner?.name ?? null}
         initialPartnerStatus={data.partnerStatus}
       >
         <div className="min-h-screen bg-gray-50">
